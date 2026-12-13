@@ -1,133 +1,142 @@
 <!doctype html>
 <html lang="de">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#172b25">
-<title>Mein Hausmonitor</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#18352b"><title>Mein Hausmonitor</title>
 <style>
-:root{--bg:#f3f6f3;--card:#fff;--ink:#172b25;--muted:#68776f;--line:#e1e9e3;--green:#247653;--soft:#e8f2eb;--orange:#b66b2b;--blue:#287ca1}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-header{background:#172b25;color:#fff;padding:24px 18px 22px;border-radius:0 0 24px 24px}
-header .eyebrow{font-size:12px;opacity:.72;letter-spacing:.08em;text-transform:uppercase}h1{font-size:27px;margin:6px 0 4px}header p{margin:0;color:#d4e2d9;font-size:14px}
-main{max-width:760px;margin:auto;padding:16px 14px 42px}.tabs{display:flex;gap:8px;overflow:auto;margin:0 0 14px}.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;white-space:nowrap;color:var(--ink)}.tab.active{background:var(--ink);color:#fff;border-color:var(--ink)}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #18332608}
-h2{font-size:18px;margin:0 0 12px}.muted{color:var(--muted);font-size:13px;line-height:1.45}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.field{display:flex;flex-direction:column;gap:6px;margin:9px 0}.field label{font-size:13px;color:var(--muted);font-weight:600}.field input{width:100%;border:1px solid #d5dfd8;border-radius:11px;padding:12px;font-size:17px;background:#fff;color:var(--ink)}.field input:focus{outline:2px solid #9cc9ae;border-color:var(--green)}
-.stat{background:var(--soft);border-radius:14px;padding:13px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{font-size:23px;display:block;margin-top:3px}.tank{margin:12px 0}.tanktop{display:flex;justify-content:space-between;font-size:14px;margin-bottom:6px}.bar{height:9px;background:#e8eee9;border-radius:20px;overflow:hidden}.bar span{display:block;height:100%;background:#4b9b70;border-radius:20px}
-button{border:0;border-radius:12px;padding:12px 14px;font-size:15px;font-weight:650;background:var(--green);color:white;cursor:pointer}.secondary{background:#edf3ee;color:var(--ink);border:1px solid var(--line)}.danger{background:#fff0ed;color:#9c3527;border:1px solid #f1d0ca}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
-.notice{background:#fff7e9;border:1px solid #f0dfc2;color:#76501f;border-radius:12px;padding:11px 12px;font-size:13px;line-height:1.45}
-table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;padding:9px 5px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:600}
-.entry{border-top:1px solid var(--line);padding:12px 0}.entry:first-child{border-top:0}.entryhead{display:flex;justify-content:space-between;gap:10px;font-weight:650}.entrydetails{color:var(--muted);font-size:13px;line-height:1.6;margin-top:5px}
-.hidden{display:none!important}.foot{font-size:12px;color:var(--muted);text-align:center;padding:18px}
-@media(min-width:600px){main{padding-top:22px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
-</style>
-</head>
+:root{--bg:#f3f6f4;--card:#fff;--ink:#1d3028;--muted:#66766d;--line:#dfe8e2;--green:#287653;--soft:#eaf3ed;--blue:#eaf2f8;--amber:#fff5e5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:#18352b;color:#fff;padding:22px max(16px,calc((100vw - 1100px)/2));border-radius:0 0 22px 22px}
+header .eyebrow{font-size:11px;letter-spacing:.1em;text-transform:uppercase;opacity:.75}h1{font-size:27px;margin:5px 0}header p{margin:0;color:#d9e8df;font-size:13px}
+main{max-width:1100px;margin:auto;padding:16px}.tabs{display:flex;gap:7px;overflow:auto;margin:0 0 14px}.tab{border:1px solid var(--line);border-radius:999px;background:#fff;color:var(--ink);padding:10px 14px;white-space:nowrap;font-weight:650}.tab.active{background:var(--ink);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;box-shadow:0 3px 14px #18332608}
+h2{font-size:18px;margin:0 0 10px}h3{font-size:15px;margin:14px 0 7px}.muted{color:var(--muted);font-size:12px;line-height:1.5}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.grid.four{grid-template-columns:repeat(2,minmax(0,1fr))}
+.stat{background:var(--soft);border-radius:13px;padding:12px}.stat.blue{background:var(--blue)}.stat small{display:block;color:var(--muted);font-size:11px}.stat strong{font-size:21px;display:block;margin-top:3px;overflow-wrap:anywhere}
+button{border:0;border-radius:11px;padding:11px 14px;font-size:14px;font-weight:650;background:var(--green);color:white;cursor:pointer}.secondary{background:#eef3ef;color:var(--ink);border:1px solid var(--line)}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.actions button{flex:1}
+.notice{background:var(--amber);border:1px solid #efdfbf;color:#765323;border-radius:11px;padding:10px 12px;font-size:12px}
+.scroll{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:12px;min-width:560px}th,td{text-align:right;padding:8px 7px;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}thead th{color:var(--muted);font-weight:700;background:#f8faf8;position:sticky;top:0}tfoot td{font-weight:750;background:#f5f8f5}
+.field{display:flex;flex-direction:column;gap:5px;margin:8px 0}.field label{font-size:12px;color:var(--muted);font-weight:650}.field input{width:100%;border:1px solid #d5dfd8;border-radius:10px;padding:11px;font-size:16px}
+.hidden{display:none!important}.foot{text-align:center;color:var(--muted);font-size:11px;padding:18px}
+@media(min-width:700px){main{padding:22px}.grid.four{grid-template-columns:repeat(4,minmax(0,1fr))}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+</style></head>
 <body>
-<header><div class="eyebrow">Dein persönlicher Energie- und Verbrauchsüberblick</div><h1>🏠 Mein Hausmonitor</h1><p>Wöchentliche Messwerte · automatisch ausgewertet</p></header>
+<header><div class="eyebrow">Verbrauch · Energie · Heizung</div><h1>🏠 Mein Hausmonitor</h1><p>Historische Auswertung 2024–2026 und neue Wochenablesungen</p></header>
 <main>
-<div class="tabs">
-<button class="tab active" data-tab="home">Übersicht</button>
-<button class="tab" data-tab="entry">Werte eintragen</button>
-<button class="tab" data-tab="history">Verlauf</button>
-<button class="tab" data-tab="backup">Sicherung</button>
-</div>
-<section id="home">
-<div class="grid">
-<div class="stat"><small>Heizöl gesamt (ca.)</small><strong id="oilTotal">3.120 l</strong></div>
-<div class="stat"><small>Tankfüllstand</small><strong id="oilPercent">52 %</strong></div>
-</div>
-<div class="card"><h2>⛽ Heizöltanks</h2><div id="tankSummary"></div><p class="muted">Näherungswert: 2.000 l je Tank bei 150 cm Messhöhe. Die Berechnung ist linear und kann wegen der Tankform abweichen.</p></div>
-<div class="card"><h2>📊 Letzte Wochenmessung</h2><div id="latestSummary" class="muted">Noch keine Wochenmessung gespeichert.</div></div>
-<div class="card"><h2>So funktioniert's</h2><p class="muted">Trage jeden Sonntag die kumulierten Zählerstände ein. Die App zieht den letzten Stand ab und berechnet daraus den Verbrauch seit der vorherigen Messung. Die erste Eingabe setzt den Startpunkt; sie erzeugt noch keine Verbrauchsdifferenz.</p></div>
+<nav class="tabs">
+<button class="tab active" data-tab="overview">Übersicht</button><button class="tab" data-tab="annual">Jahresvergleich</button><button class="tab" data-tab="monthly">Monatswerte</button><button class="tab" data-tab="entry">Neue Ablesung</button><button class="tab" data-tab="data">Messhistorie & Sicherung</button>
+</nav>
+<section id="overview">
+<div class="card"><h2>Jahresvergleich auf einen Blick</h2><div id="headlineStats" class="grid four"></div><p class="muted">Die Jahreswerte werden aus den jeweils vorhandenen Zählerständen berechnet. 2026 reicht der letzte erfasste Stand bis 06.12.2026.</p></div>
+<div class="card"><h2>⛽ Heizöltanks – aktueller Stand</h2><div class="grid four"><div class="stat"><small>Tank hinten</small><strong>77 cm</strong></div><div class="stat"><small>Tank Mitte</small><strong>87 cm</strong></div><div class="stat"><small>Tank vorne</small><strong>70 cm</strong></div><div class="stat"><small>Geschätzter Bestand</small><strong>ca. 3.120 l</strong></div></div><p class="muted">Stand nach Lieferung von 1.400 l am 12.12.2026. Näherung mit 2.000 l je Tank und 150 cm Messhöhe; tatsächliche Tankgeometrie kann abweichen.</p></div>
+<div class="card"><h2>Berechnungsgrundlagen</h2><div class="grid"><div><b>Ölverbrauch</b><br><span class="muted">Brennerstunden × 2,4 Liter</span></div><div><b>Stromzähler 1.8</b><br><span class="muted">Strombezug</span></div><div><b>Stromzähler 2.8</b><br><span class="muted">Stromeinspeisung</span></div><div><b>Monatswerte</b><br><span class="muted">Zeitanteilige Näherung zwischen Ablesungen</span></div></div></div>
+<div class="notice">Wichtig: Nicht ausgefüllte oder als Urlaub markierte Ablesefelder bleiben leer. Es werden keine Nullwerte oder geschätzten Zählerstände ergänzt. Bei längeren Ableseintervallen umfasst die Differenz den gesamten Zeitraum.</div>
+</section>
+<section id="annual" class="hidden">
+<div class="card"><h2>📊 Jahresübersicht 2024–2026</h2><div class="scroll"><table id="annualTable"><thead><tr><th>Messgröße</th><th>2024</th><th>2025</th><th>2026*</th></tr></thead><tbody></tbody></table></div><p class="muted">* 2026: letzter erfasster Stand 06.12.2026; Werte beziehen sich auf den dokumentierten Messzeitraum ab 28.12.2025. Tages- und Monatsdurchschnitte werden zusätzlich angezeigt.</p></div>
+<div class="card"><h2>Durchschnittswerte je Jahr</h2><div class="scroll"><table id="avgTable"><thead><tr><th>Messgröße</th><th>2024 Ø/Tag</th><th>2025 Ø/Tag</th><th>2026 Ø/Tag*</th></tr></thead><tbody></tbody></table></div><p class="muted">Der Monatsdurchschnitt entspricht dem Tagesdurchschnitt × 30,44. Bei 2026 basiert er auf dem bisherigen Messzeitraum.</p></div>
+</section>
+<section id="monthly" class="hidden">
+<div class="card"><h2>🗓️ Monatsauswertung</h2><div class="field" style="max-width:240px"><label for="yearSelect">Jahr auswählen</label><select id="yearSelect" style="padding:10px;border:1px solid var(--line);border-radius:10px;font-size:15px"><option>2024</option><option>2025</option><option selected>2026</option></select></div><div class="scroll"><table id="monthTable"><thead><tr><th>Monat</th><th>Wasser m³</th><th>Bezug kWh</th><th>Einspeisung kWh</th><th>Brenner h</th><th>Öl l</th><th>Starts</th></tr></thead><tbody></tbody><tfoot></tfoot></table></div><p class="muted">Monatswerte werden aus den tatsächlich abgelesenen Zählerdifferenzen zeitanteilig auf Kalendermonate verteilt. Sie sind Näherungswerte, wenn ein Ableseintervall über Monatsgrenzen reicht. Fehlende Ablesungen bleiben als fehlende Daten erhalten.</p></div>
 </section>
 <section id="entry" class="hidden">
-<div class="card">
-<h2>🗓️ Neue Wochenmessung</h2>
-<div class="field"><label for="date">Datum der Ablesung</label><input id="date" type="date"></div>
-<h2 style="margin-top:18px">⛽ Heizölstände (cm)</h2>
-<div class="grid three">
-<div class="field"><label for="rear">Hinten</label><input id="rear" type="number" min="0" max="150" step="0.5" placeholder="77"></div>
-<div class="field"><label for="middle">Mitte</label><input id="middle" type="number" min="0" max="150" step="0.5" placeholder="87"></div>
-<div class="field"><label for="front">Vorne</label><input id="front" type="number" min="0" max="150" step="0.5" placeholder="70"></div>
-</div>
-<h2 style="margin-top:18px">🚿 Wasserzähler (m³)</h2>
-<div class="field"><label for="water">Kumulierten Zählerstand</label><input id="water" type="number" min="0" step="0.001" placeholder="z. B. 123,456"></div>
-<h2 style="margin-top:18px">🔥 Heizung</h2>
+<div class="card"><h2>Neue Wochenablesung eintragen</h2><p class="muted">Trage nur Werte ein, die du tatsächlich abgelesen hast. Leere Felder bleiben leer.</p>
+<div class="field"><label for="date">Ablesedatum</label><input id="date" type="date"></div>
 <div class="grid">
-<div class="field"><label for="hours">Betriebsstunden gesamt</label><input id="hours" type="number" min="0" step="0.1" placeholder="z. B. 4.250"></div>
-<div class="field"><label for="starts">Brennerstarts gesamt</label><input id="starts" type="number" min="0" step="1" placeholder="z. B. 18.500"></div>
+<div class="field"><label for="water">Wasserzähler (m³)</label><input id="water" type="number" step=".001"></div>
+<div class="field"><label for="hours">Brennerstunden gesamt</label><input id="hours" type="number" step="1"></div>
+<div class="field"><label for="starts">Brennerstarts gesamt</label><input id="starts" type="number" step="1"></div>
+<div class="field"><label for="buy">Stromzähler 1.8 – Bezug (kWh)</label><input id="buy" type="number" step="1"></div>
+<div class="field"><label for="sell">Stromzähler 2.8 – Einspeisung (kWh)</label><input id="sell" type="number" step="1"></div>
 </div>
-<h2 style="margin-top:18px">⚡ Strom (kWh)</h2>
-<div class="grid">
-<div class="field"><label for="feed">Stromeinspeisung gesamt</label><input id="feed" type="number" min="0" step="0.1" placeholder="z. B. 8.450"></div>
-<div class="field"><label for="power">Stromverbrauch gesamt</label><input id="power" type="number" min="0" step="0.1" placeholder="z. B. 12.300"></div>
-</div>
-<div class="field"><label for="notes">Notiz (optional)</label><input id="notes" type="text" maxlength="160" placeholder="z. B. Öl geliefert, Urlaub, Besonderheiten"></div>
-<div class="notice">Wichtig: Bei Zählerwechsel oder Rückstellung bitte in der Notiz vermerken. Negative Differenzen werden nicht als Verbrauch gewertet.</div>
-<div class="actions"><button id="save">Messung speichern</button><button class="secondary" id="clear">Eingaben leeren</button></div>
-</div>
+<div class="field"><label for="notes">Notiz (optional)</label><input id="notes" type="text" maxlength="160" placeholder="z. B. Urlaub, Öl geliefert"></div>
+<div class="actions"><button id="save">Ablesung speichern</button><button class="secondary" id="clear">Leeren</button></div></div>
 </section>
-<section id="history" class="hidden">
-<div class="card"><h2>📅 Messhistorie</h2><div id="historyList" class="muted">Noch keine Einträge.</div></div>
-<div class="card"><h2>Verbrauch seit letzter Messung</h2><div id="lastDiff" class="muted">Noch keine Differenz vorhanden.</div></div>
+<section id="data" class="hidden">
+<div class="card"><h2>Messhistorie</h2><p class="muted">Historische Stützpunkte, die den Monats- und Jahresauswertungen zugrunde liegen. Leere Fotoeinträge wurden bewusst nicht übernommen.</p><div class="scroll"><table id="historyTable"><thead><tr><th>Datum</th><th>Wasser m³</th><th>Bezug</th><th>Einspeisung</th><th>Brenner h</th><th>Starts</th><th>Notiz</th></tr></thead><tbody></tbody></table></div></div>
+<div class="card"><h2>Datensicherung</h2><p class="muted">Die Daten werden lokal in diesem Browser gespeichert. Exportiere regelmäßig eine Sicherung und bewahre sie z. B. in iCloud Drive auf. Die Datei kann später wieder importiert werden.</p><div class="actions"><button id="export">Backup exportieren</button><button class="secondary" id="importBtn">Backup importieren</button><input id="importFile" type="file" accept="application/json" hidden></div></div>
 </section>
-<section id="backup" class="hidden">
-<div class="card"><h2>☁️ Datensicherung</h2><p class="muted">Die historischen Wasser-, Brennerstunden- und Brennerstartwerte aus deinen Jahreslisten sind bereits eingetragen. Stromwerte lagen in den gefundenen Listen nicht vor und bleiben leer. Die Messwerte werden lokal in Safari auf diesem iPhone gespeichert. Für eine Sicherung in iCloud Drive exportierst du eine Backup-Datei und speicherst sie in der Dateien-App unter iCloud Drive. Nach einem Gerätewechsel kannst du sie hier wieder importieren.</p>
-<div class="actions"><button id="export">Backup exportieren</button><button class="secondary" id="importBtn">Backup importieren</button><input id="importFile" type="file" accept="application/json,.json" class="hidden"></div>
-<p class="muted" style="margin-top:12px">Empfehlung: Nach jeder neuen Messung ein Backup exportieren. Eine automatische iCloud-Synchronisierung ist in dieser ersten Version noch nicht eingerichtet.</p></div>
-<div class="card"><h2>ℹ️ Ausgangsdaten</h2><table><tr><td>Tankkapazität</td><td>3 × 2.000 l</td></tr><tr><td>Messhöhe je Tank</td><td>150 cm</td></tr><tr><td>Brennerverbrauch</td><td>2,4 l je Betriebsstunde</td></tr><tr><td>Startbestand am 12.12.2026</td><td>ca. 3.120 l</td></tr><tr><td>Tankstände</td><td>77 / 87 / 70 cm</td></tr></table></div>
-</section>
-<div class="foot">Mein Hausmonitor · Version 1.1 · historischer Verlauf 2026 · Daten bleiben auf diesem Gerät, bis du ein Backup exportierst.</div>
+<div class="foot">Mein Hausmonitor · Version 2.0 · Historische Daten 2024–2026</div>
 </main>
 <script>
-const KEY='hausmonitor_v1_1';
-const baseline={date:'2026-12-12',rear:77,middle:87,front:70,liters:3120};
-const historicalSeed=[{"date":"2025-12-28","rear":null,"middle":null,"front":null,"water":690.102,"hours":31503,"starts":164,"feed":null,"power":null,"notes":""},{"date":"2026-01-04","rear":null,"middle":null,"front":null,"water":691.955,"hours":31556,"starts":585,"feed":null,"power":null,"notes":""},{"date":"2026-01-11","rear":null,"middle":null,"front":null,"water":694.466,"hours":31617,"starts":1037,"feed":null,"power":null,"notes":""},{"date":"2026-01-18","rear":null,"middle":null,"front":null,"water":696.555,"hours":31658,"starts":1387,"feed":null,"power":null,"notes":""},{"date":"2026-01-25","rear":null,"middle":null,"front":null,"water":698.871,"hours":31702,"starts":1780,"feed":null,"power":null,"notes":""},{"date":"2026-02-01","rear":null,"middle":null,"front":null,"water":701.079,"hours":31747,"starts":2182,"feed":null,"power":null,"notes":""},{"date":"2026-02-08","rear":null,"middle":null,"front":null,"water":703.366,"hours":31791,"starts":2578,"feed":null,"power":null,"notes":""},{"date":"2026-02-22","rear":null,"middle":null,"front":null,"water":706.58,"hours":31878,"starts":3369,"feed":null,"power":null,"notes":""},{"date":"2026-03-01","rear":null,"middle":null,"front":null,"water":709.058,"hours":31904,"starts":3596,"feed":null,"power":null,"notes":""},{"date":"2026-03-08","rear":null,"middle":null,"front":null,"water":711.191,"hours":31924,"starts":3778,"feed":null,"power":null,"notes":""},{"date":"2026-03-15","rear":null,"middle":null,"front":null,"water":713.259,"hours":31947,"starts":3975,"feed":null,"power":null,"notes":""},{"date":"2026-03-29","rear":null,"middle":null,"front":null,"water":717.81,"hours":32008,"starts":4500,"feed":null,"power":null,"notes":""},{"date":"2026-04-05","rear":null,"middle":null,"front":null,"water":719.945,"hours":32038,"starts":4775,"feed":null,"power":null,"notes":""},{"date":"2026-04-12","rear":null,"middle":null,"front":null,"water":721.885,"hours":32050,"starts":4854,"feed":null,"power":null,"notes":""},{"date":"2026-04-26","rear":null,"middle":null,"front":null,"water":726.7,"hours":32081,"starts":5079,"feed":null,"power":null,"notes":""},{"date":"2026-05-03","rear":null,"middle":null,"front":null,"water":729.31,"hours":32088,"starts":5100,"feed":null,"power":null,"notes":""},{"date":"2026-05-10","rear":null,"middle":null,"front":null,"water":731.28,"hours":32094,"starts":5118,"feed":null,"power":null,"notes":""},{"date":"2026-05-17","rear":null,"middle":null,"front":null,"water":733.464,"hours":32100,"starts":5140,"feed":null,"power":null,"notes":""},{"date":"2026-05-24","rear":null,"middle":null,"front":null,"water":736.145,"hours":32106,"starts":5160,"feed":null,"power":null,"notes":""},{"date":"2026-05-31","rear":null,"middle":null,"front":null,"water":738.477,"hours":32112,"starts":5177,"feed":null,"power":null,"notes":""},{"date":"2026-06-07","rear":null,"middle":null,"front":null,"water":740.727,"hours":32117,"starts":5195,"feed":null,"power":null,"notes":""},{"date":"2026-06-14","rear":null,"middle":null,"front":null,"water":743.404,"hours":32123,"starts":5215,"feed":null,"power":null,"notes":""},{"date":"2026-06-21","rear":null,"middle":null,"front":null,"water":746.268,"hours":32128,"starts":5230,"feed":null,"power":null,"notes":""},{"date":"2026-06-28","rear":null,"middle":null,"front":null,"water":749.673,"hours":32133,"starts":5245,"feed":null,"power":null,"notes":""},{"date":"2026-07-05","rear":null,"middle":null,"front":null,"water":752.068,"hours":32137,"starts":5260,"feed":null,"power":null,"notes":""},{"date":"2026-07-12","rear":null,"middle":null,"front":null,"water":756.031,"hours":32143,"starts":5278,"feed":null,"power":null,"notes":""},{"date":"2026-07-19","rear":null,"middle":null,"front":null,"water":758.955,"hours":32147,"starts":5293,"feed":null,"power":null,"notes":""},{"date":"2026-07-26","rear":null,"middle":null,"front":null,"water":761.916,"hours":32152,"starts":5309,"feed":null,"power":null,"notes":""},{"date":"2026-08-02","rear":null,"middle":null,"front":null,"water":764.642,"hours":32156,"starts":5323,"feed":null,"power":null,"notes":""},{"date":"2026-08-09","rear":null,"middle":null,"front":null,"water":767.718,"hours":32160,"starts":5337,"feed":null,"power":null,"notes":""},{"date":"2026-08-23","rear":null,"middle":null,"front":null,"water":768.767,"hours":32162,"starts":5340,"feed":null,"power":null,"notes":""},{"date":"2026-08-30","rear":null,"middle":null,"front":null,"water":770.685,"hours":32166,"starts":5353,"feed":null,"power":null,"notes":""},{"date":"2026-09-06","rear":null,"middle":null,"front":null,"water":773.023,"hours":32171,"starts":5370,"feed":null,"power":null,"notes":""},{"date":"2026-09-13","rear":null,"middle":null,"front":null,"water":775.757,"hours":32175,"starts":5384,"feed":null,"power":null,"notes":""},{"date":"2026-09-20","rear":null,"middle":null,"front":null,"water":778.056,"hours":32180,"starts":5404,"feed":null,"power":null,"notes":""},{"date":"2026-09-27","rear":null,"middle":null,"front":null,"water":780.215,"hours":32185,"starts":5420,"feed":null,"power":null,"notes":""},{"date":"2026-10-04","rear":null,"middle":null,"front":null,"water":782.454,"hours":32190,"starts":5436,"feed":null,"power":null,"notes":""},{"date":"2026-10-11","rear":null,"middle":null,"front":null,"water":784.339,"hours":32195,"starts":5452,"feed":null,"power":null,"notes":""},{"date":"2026-10-18","rear":null,"middle":null,"front":null,"water":786.602,"hours":32208,"starts":5562,"feed":null,"power":null,"notes":""},{"date":"2026-10-25","rear":null,"middle":null,"front":null,"water":788.532,"hours":32229,"starts":5757,"feed":null,"power":null,"notes":""},{"date":"2026-11-01","rear":null,"middle":null,"front":null,"water":790.799,"hours":32248,"starts":5941,"feed":null,"power":null,"notes":""},{"date":"2026-11-08","rear":null,"middle":null,"front":null,"water":792.859,"hours":32277,"starts":6208,"feed":null,"power":null,"notes":""},{"date":"2026-11-15","rear":null,"middle":null,"front":null,"water":795.018,"hours":32301,"starts":6427,"feed":null,"power":null,"notes":""},{"date":"2026-11-22","rear":null,"middle":null,"front":null,"water":796.929,"hours":32327,"starts":6669,"feed":null,"power":null,"notes":""},{"date":"2026-11-29","rear":null,"middle":null,"front":null,"water":798.875,"hours":32368,"starts":6978,"feed":null,"power":null,"notes":""},{"date":"2026-12-06","rear":null,"middle":null,"front":null,"water":801.443,"hours":32410,"starts":7259,"feed":null,"power":null,"notes":""}];
-let records=[];
-try{
- const stored=localStorage.getItem(KEY);
- records=stored?JSON.parse(stored):historicalSeed;
- if(!stored) localStorage.setItem(KEY,JSON.stringify(records));
-}catch(e){records=historicalSeed}
-const $=id=>document.getElementById(id);
+const KEY='hausmonitor_v2_records';
+const seed=[{"date":"2023-12-31","water":487.37,"hours":29406,"starts":49520,"buy":1165,"sell":4646},{"date":"2024-01-28","water":494.021,"hours":29575,"starts":50814,"buy":1528,"sell":4662},{"date":"2024-02-25","water":501.057,"hours":29687,"starts":51847,"buy":1668,"sell":4710},{"date":"2024-03-31","water":511.56,"hours":29807,"starts":52914,"buy":1785,"sell":4859},{"date":"2024-04-28","water":519.098,"hours":29889,"starts":53633,"buy":1807,"sell":5125},{"date":"2024-05-26","water":526.984,"hours":29922,"starts":53846,"buy":1819,"sell":5543},{"date":"2024-06-30","water":534.031,"hours":29949,"starts":53965,"buy":1832,"sell":6187},{"date":"2024-07-28","water":541.666,"hours":29961,"starts":54020,"buy":1840,"sell":6974},{"date":"2024-08-25","water":548.728,"hours":29975,"starts":54066,"buy":1847,"sell":7683},{"date":"2024-09-29","water":559.424,"hours":30019,"starts":54387,"buy":1880,"sell":8131},{"date":"2024-10-27","water":567.022,"hours":30086,"starts":54984,"buy":1954,"sell":8214},{"date":"2024-11-24","water":576.065,"hours":30208,"starts":55944,"buy":2103,"sell":8248},{"date":"2024-12-31","water":586.619,"hours":30425,"starts":57577,"buy":2378,"sell":8261},{"date":"2025-01-26","water":594.27,"hours":30591,"starts":58746,"buy":2582,"sell":8286},{"date":"2025-02-23","water":601.994,"hours":30762,"starts":59982,"buy":2735,"sell":8357},{"date":"2025-03-30","water":610.871,"hours":30908,"starts":61163,"buy":2804,"sell":8739},{"date":"2025-04-27","water":620.206,"hours":30976,"starts":61688,"buy":2835,"sell":9263},{"date":"2025-05-25","water":627.539,"hours":31015,"starts":61932,"buy":2848,"sell":9785},{"date":"2025-06-29","water":641.353,"hours":31043,"starts":62041,"buy":2856,"sell":10768},{"date":"2025-07-06","water":643.659,"hours":31048,"starts":62059,"buy":2857,"sell":11032},{"date":"2025-08-17","water":655.547,"hours":31074,"starts":62140,"buy":2868,"sell":12102},{"date":"2025-09-28","water":662.961,"hours":31108,"starts":62392,"buy":2913,"sell":12939},{"date":"2025-10-26","water":671.193,"hours":31181,"starts":63046,"buy":2988,"sell":13100},{"date":"2025-11-30","water":681.0,"hours":31340,"starts":64262,"buy":3195,"sell":13161},{"date":"2025-12-28","water":690.102,"hours":31503,"starts":164,"buy":3383,"sell":13195,"startsPrev":66164},{"date":"2026-01-04","water":691.955,"hours":31556,"starts":585,"buy":3427,"sell":13198},{"date":"2026-01-11","water":694.466,"hours":31617,"starts":1037,"buy":3515,"sell":13200},{"date":"2026-01-18","water":696.555,"hours":31658,"starts":1387,"buy":3550,"sell":13214},{"date":"2026-01-25","water":698.871,"hours":31702,"starts":1780,"buy":3582,"sell":13237},{"date":"2026-02-01","water":701.079,"hours":31747,"starts":2182,"buy":3626,"sell":13240},{"date":"2026-02-08","water":703.366,"hours":31791,"starts":2578,"buy":3669,"sell":13247},{"date":"2026-02-22","water":706.58,"hours":31878,"starts":3369,"buy":3746,"sell":13273},{"date":"2026-03-01","water":709.058,"hours":31904,"starts":3596,"buy":3770,"sell":13321},{"date":"2026-03-08","water":711.191,"hours":31924,"starts":3778,"buy":3785,"sell":13422},{"date":"2026-03-15","water":713.259,"hours":31947,"starts":3975,"buy":3802,"sell":13489},{"date":"2026-03-29","water":717.81,"hours":32008,"starts":4500,"buy":3839,"sell":13621},{"date":"2026-04-05","water":719.945,"hours":32038,"starts":4775,"buy":3854,"sell":13684},{"date":"2026-04-12","water":721.885,"hours":32050,"starts":4854,"buy":3862,"sell":13804},{"date":"2026-04-26","water":726.7,"hours":32081,"starts":5079,"buy":3879,"sell":14109},{"date":"2026-05-03","water":729.31,"hours":32088,"starts":5100,"buy":3882,"sell":14322},{"date":"2026-05-10","water":731.28,"hours":32094,"starts":5118,"buy":3888,"sell":14410},{"date":"2026-05-17","water":733.464,"hours":32100,"starts":5140,"buy":3912,"sell":14487},{"date":"2026-05-24","water":736.145,"hours":32106,"starts":5160,"buy":3927,"sell":14618},{"date":"2026-05-31","water":738.477,"hours":32112,"starts":5177,"buy":3928,"sell":14928},{"date":"2026-06-07","water":740.727,"hours":32117,"starts":5195,"buy":3929,"sell":15165},{"date":"2026-06-14","water":743.404,"hours":32123,"starts":5215,"buy":3932,"sell":15317},{"date":"2026-06-21","water":746.268,"hours":32128,"starts":5230,"buy":3933,"sell":15581},{"date":"2026-06-28","water":749.673,"hours":32133,"starts":5245,"buy":3936,"sell":15915},{"date":"2026-07-05","water":752.068,"hours":32137,"starts":5260,"buy":3937,"sell":16161},{"date":"2026-07-12","water":756.031,"hours":32143,"starts":5278,"buy":3938,"sell":16456},{"date":"2026-07-19","water":758.955,"hours":32147,"starts":5293,"buy":3942,"sell":16661},{"date":"2026-07-26","water":761.916,"hours":32152,"starts":5309,"buy":3943,"sell":16972},{"date":"2026-08-02","water":764.642,"hours":32156,"starts":5323,"buy":3945,"sell":17239},{"date":"2026-08-09","water":767.718,"hours":32160,"starts":5337,"buy":3948,"sell":17437},{"date":"2026-08-23","water":768.767,"hours":32162,"starts":5340,"buy":3949,"sell":17936},{"date":"2026-08-30","water":770.685,"hours":32166,"starts":5353,"buy":3951,"sell":18062},{"date":"2026-09-06","water":773.023,"hours":32171,"starts":5370,"buy":3954,"sell":18225},{"date":"2026-09-13","water":775.757,"hours":32175,"starts":5384,"buy":3964,"sell":18328},{"date":"2026-09-20","water":778.056,"hours":32180,"starts":5404,"buy":3978,"sell":18418},{"date":"2026-09-27","water":780.215,"hours":32185,"starts":5420,"buy":3985,"sell":18551},{"date":"2026-10-04","water":782.454,"hours":32190,"starts":5436,"buy":3994,"sell":18619},{"date":"2026-10-11","water":784.339,"hours":32195,"starts":5452,"buy":4011,"sell":18650},{"date":"2026-10-18","water":786.602,"hours":32208,"starts":5562,"buy":4053,"sell":18701},{"date":"2026-10-25","water":788.532,"hours":32229,"starts":5757,"buy":4115,"sell":18717},{"date":"2026-11-01","water":790.799,"hours":32248,"starts":5941,"buy":4163,"sell":18747},{"date":"2026-11-08","water":792.859,"hours":32277,"starts":6208,"buy":4301,"sell":18752},{"date":"2026-11-15","water":795.018,"hours":32301,"starts":6427,"buy":4388,"sell":18771},{"date":"2026-11-22","water":796.929,"hours":32327,"starts":6669,"buy":4541,"sell":18775},{"date":"2026-11-29","water":798.875,"hours":32368,"starts":6978,"buy":4671,"sell":18782},{"date":"2026-12-06","water":801.443,"hours":32410,"starts":7259,"buy":4788,"sell":18783}];
+const names=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'];
+const metrics=['water','buy','sell','hours','starts'];
+const labels={water:'Wasser (m³)',buy:'Strombezug (kWh)',sell:'Stromeinspeisung (kWh)',hours:'Brennerstunden (h)',oil:'Heizöl rechnerisch (l)',starts:'Brennerstarts'};
 const fmt=(n,d=1)=>Number(n).toLocaleString('de-DE',{minimumFractionDigits:d,maximumFractionDigits:d});
-const val=id=>{let s=$(id).value.trim().replace(',','.');return s===''?null:Number(s)};
-const dateToday=()=>{let d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10)};
-$('date').value=dateToday();
-function liters(cm){return cm===null?null:cm*(2000/150)}
-function hasTankReadings(r){return !!r&&r.rear!==null&&r.middle!==null&&r.front!==null}
-function oil(r){if(!hasTankReadings(r))return baseline.liters;return liters(r.rear)+liters(r.middle)+liters(r.front)}
-function previous(){return records.length?records[records.length-1]:null}
-function diffs(r,prev){let out={};['water','hours','starts','feed','power'].forEach(k=>{out[k]=(r[k]!==null&&prev&&prev[k]!==null)?r[k]-prev[k]:null});return out}
-function saveLocal(){localStorage.setItem(KEY,JSON.stringify(records))}
-function render(){
- let latest=previous(), o=latest?oil(latest):baseline.liters, pct=o/6000*100;
- $('oilTotal').textContent=fmt(o,0)+' l';$('oilPercent').textContent=fmt(pct,1)+' %';
- let tanks=hasTankReadings(latest)?latest:{rear:77,middle:87,front:70};
- $('tankSummary').innerHTML=[['Hinten',tanks.rear],['Mitte',tanks.middle],['Vorne',tanks.front]].map(([n,cm])=>`<div class="tank"><div class="tanktop"><span>${n}: ${cm} cm</span><strong>ca. ${fmt(liters(cm),0)} l</strong></div><div class="bar"><span style="width:${Math.max(0,Math.min(100,cm/150*100))}%"></span></div></div>`).join('');
- $('latestSummary').textContent=latest?`Letzte Ablesung: ${latest.date} · Wasser ${latest.water??'–'} m³ · Heizung ${latest.hours??'–'} h · Starts ${latest.starts??'–'} · Einspeisung ${latest.feed??'–'} kWh · Stromverbrauch ${latest.power??'–'} kWh`:'Noch keine Wochenmessung gespeichert. Öl-Ausgangsstand: 12.12.2026.';
- if(!records.length){$('historyList').textContent='Noch keine Einträge.';$('lastDiff').textContent='Nach der zweiten Messung werden hier die Verbrauchsdifferenzen angezeigt.';return}
- $('historyList').innerHTML=[...records].reverse().map((r,i)=>`<div class="entry"><div class="entryhead"><span>${r.date}</span><button class="danger" style="padding:6px 9px;font-size:12px" data-del="${records.length-1-i}">Löschen</button></div><div class="entrydetails">Öl: ${hasTankReadings(r)?r.rear+'/'+r.middle+'/'+r.front+' cm':'–'} · Wasser: ${r.water??'–'} m³ · Heizung: ${r.hours??'–'} h · Starts: ${r.starts??'–'} · Einspeisung: ${r.feed??'–'} kWh · Strom: ${r.power??'–'} kWh${r.notes?' · '+escapeHtml(r.notes):''}</div></div>`).join('');
- let d={};
- ['water','hours','starts','feed','power'].forEach(k=>{
-   const known=records.filter(x=>x[k]!==null&&x[k]!==undefined);
-   d[k]=known.length>1?known[known.length-1][k]-known[known.length-2][k]:null;
- });
- $('lastDiff').innerHTML=p?Object.entries({water:'Wasser (m³)',hours:'Heizungsstunden',starts:'Brennerstarts',feed:'Einspeisung (kWh)',power:'Stromverbrauch (kWh)'}).map(([k,n])=>`<div class="entryhead"><span>${n}</span><strong>${d[k]===null?'–':fmt(d[k],k==='starts'?0:2)}</strong></div>`).join('')+`<p class="muted">Ölbestand: ca. ${fmt(oil(latest),0)} l · rechnerischer Ölverbrauch seit letzter Messung: ${fmt(oil(p)-oil(latest),0)} l. Für eine belastbare Ölverbrauchsberechnung bitte Lieferungen separat notieren; die Tankstände allein zeigen nur die Bestandsänderung.</p>`:'Die erste Messung ist gespeichert. Bei der nächsten Ablesung werden Differenzen berechnet.';
+let custom=[];
+try{custom=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(e){custom=[]}
+let legacy=[];try{legacy=JSON.parse(localStorage.getItem('hausmonitor_v1_1')||'[]')}catch(e){}
+const map=new Map(seed.map(r=>[r.date,{...r}]));
+for(const r of [...legacy,...custom]){if(!r||!r.date)continue;const old=map.get(r.date)||{date:r.date};for(const [k,v] of Object.entries(r))if(v!==null&&v!==undefined&&v!==''&&k!=='date')old[k]=v;map.set(r.date,old)}
+let rows=[...map.values()].sort((a,b)=>a.date.localeCompare(b.date));
+function save(){localStorage.setItem(KEY,JSON.stringify(rows))}
+function dt(s){return new Date(s+'T00:00:00Z')}
+function dayDiff(a,b){return (dt(b)-dt(a))/86400000}
+function yearStart(y){return `${y}-01-01`}function yearEnd(y){return `${y+1}-01-01`}
+function distribute(year){
+ const out=Array.from({length:12},()=>Object.fromEntries([...metrics,'oil'].map(k=>[k,0])));
+ for(let i=1;i<rows.length;i++){
+  const a=rows[i-1],b=rows[i],span=dayDiff(a.date,b.date);if(span<=0)continue;
+  const loDate=dt(a.date),hiDate=dt(b.date);
+  for(const key of metrics){
+   const x=a[key],y=(key==='starts'&&b.startsPrev!=null)?b.startsPrev:b[key];if(x==null||y==null||Number(y)<Number(x))continue;
+   const delta=Number(y)-Number(x);
+   for(let m=0;m<12;m++){
+    const ms=dt(`${year}-${String(m+1).padStart(2,'0')}-01`);
+    const me=dt(m===11?`${year+1}-01-01`:`${year}-${String(m+2).padStart(2,'0')}-01`);
+    const lo=Math.max(loDate.getTime(),ms.getTime()),hi=Math.min(hiDate.getTime(),me.getTime());
+    if(hi>lo){const part=delta*((hi-lo)/86400000)/span;out[m][key]+=part;if(key==='hours')out[m].oil+=part*2.4}
+   }
+  }
+ }
+ return out;
 }
-function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['home','entry','history','backup'].forEach(id=>$(id).classList.toggle('hidden',id!==b.dataset.tab));if(b.dataset.tab==='home'||b.dataset.tab==='history')render()}));
-$('save').onclick=()=>{
- const r={date:$('date').value,rear:val('rear'),middle:val('middle'),front:val('front'),water:val('water'),hours:val('hours'),starts:val('starts'),feed:val('feed'),power:val('power'),notes:$('notes').value.trim()};
- if(!r.date){alert('Bitte ein Datum auswählen.');return}
- for(let k of ['rear','middle','front'])if(r[k]===null||r[k]<0||r[k]>150){alert('Bitte alle drei Tankstände zwischen 0 und 150 cm eintragen.');return}
- if(records.some(x=>x.date===r.date)){if(!confirm('Für dieses Datum gibt es bereits eine Messung. Soll sie ersetzt werden?'))return;records=records.filter(x=>x.date!==r.date)}
- records.push(r);records.sort((a,b)=>a.date.localeCompare(b.date));saveLocal();render();document.querySelector('[data-tab="home"]').click();alert('Wochenmessung gespeichert.');};
-$('clear').onclick=()=>document.querySelectorAll('#entry input').forEach(x=>{if(x.id!=='date')x.value=''});
-$('historyList').addEventListener('click',e=>{let b=e.target.closest('[data-del]');if(b&&confirm('Diesen Messwert wirklich löschen?')){records.splice(Number(b.dataset.del),1);saveLocal();render()}});
-$('export').onclick=()=>{let blob=new Blob([JSON.stringify({app:'Mein Hausmonitor',version:1,baseline,records},null,2)],{type:'application/json'}),a=document.createElement('a'),u=URL.createObjectURL(blob);a.href=u;a.download='Hausmonitor-Backup-'+dateToday()+'.json';a.click();URL.revokeObjectURL(u)};
-$('importBtn').onclick=()=>$('importFile').click();
-$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let x=JSON.parse(await f.text());if(!Array.isArray(x.records))throw Error();if(!confirm('Import ersetzt die aktuell gespeicherten Messwerte. Fortfahren?'))return;records=x.records;saveLocal();render();alert('Backup importiert.')}catch(err){alert('Die Datei ist kein gültiges Hausmonitor-Backup.')}e.target.value=''};
-render();
-</script>
-</body></html>
+function yearSummary(y){
+ const start=rows.filter(r=>r.date<yearStart(y)).slice(-1)[0]||rows.find(r=>r.date>=yearStart(y));
+ const end=rows.filter(r=>r.date<yearEnd(y)).slice(-1)[0];
+ if(!start||!end||start===end)return null;
+ const result={};for(const k of metrics){const endValue=(k==='starts'&&y===2025&&end.startsPrev!=null)?end.startsPrev:end[k];
+ result[k]=(start[k]!=null&&endValue!=null)?Number(endValue)-Number(start[k]):null}
+ result.oil=result.hours==null?null:result.hours*2.4;
+ const firstDate=start.date, lastDate=end.date;
+ result.days=dayDiff(firstDate,lastDate);
+ result.period=`${firstDate} bis ${lastDate}`;
+ return result;
+}
+function render(){
+ const years=[2024,2025,2026], sums=Object.fromEntries(years.map(y=>[y,yearSummary(y)]));
+ const latest=rows[rows.length-1];
+ const h=[['Wasser 2026',sums[2026]?.water,'m³',3],['Ölverbrauch 2026',sums[2026]?.oil,'l',1],['Brennerstunden 2026',sums[2026]?.hours,'h',1],['Brennerstarts 2026',sums[2026]?.starts,'',0]];
+ document.getElementById('headlineStats').innerHTML=h.map(([n,v,u,d])=>`<div class="stat"><small>${n}</small><strong>${v==null?'–':fmt(v,d)+' '+u}</strong></div>`).join('');
+ document.querySelector('#annualTable tbody').innerHTML=[
+ ['Wasser (m³)','water',3],['Strombezug 1.8 (kWh)','buy',0],['Stromeinspeisung 2.8 (kWh)','sell',0],['Brennerstunden (h)','hours',1],['Heizöl rechnerisch (l)','oil',1],['Brennerstarts','starts',0]
+ ].map(([label,key,d])=>`<tr><td>${label}</td>${years.map(y=>`<td>${sums[y]?.[key]==null?'–':fmt(sums[y][key],d)}</td>`).join('')}</tr>`).join('');
+ document.querySelector('#avgTable tbody').innerHTML=[
+ ['Wasser (m³)','water',3],['Strombezug (kWh)','buy',2],['Einspeisung (kWh)','sell',2],['Brennerstunden (h)','hours',2],['Heizöl (l)','oil',2],['Brennerstarts','starts',1]
+ ].map(([label,key,d])=>`<tr><td>${label}</td>${years.map(y=>{let s=sums[y];return `<td>${!s||s[key]==null||!s.days?'–':fmt(s[key]/s.days,d)}</td>`}).join('')}</tr>`).join('');
+ renderMonths(Number(document.getElementById('yearSelect').value));
+ document.querySelector('#historyTable tbody').innerHTML=rows.map(r=>`<tr><td>${r.date}</td><td>${r.water==null?'':fmt(r.water,3)}</td><td>${r.buy==null?'':fmt(r.buy,0)}</td><td>${r.sell==null?'':fmt(r.sell,0)}</td><td>${r.hours==null?'':fmt(r.hours,0)}</td><td>${r.starts==null?'':fmt(r.starts,0)+(r.startsPrev!=null?' (alter Zähler: '+fmt(r.startsPrev,0)+')':'')}</td><td>${r.notes||''}</td></tr>`).join('');
+}
+function renderMonths(y){
+ const ms=distribute(y),sum=Object.fromEntries([...metrics,'oil'].map(k=>[k,ms.reduce((a,m)=>a+m[k],0)]));
+ document.querySelector('#monthTable tbody').innerHTML=ms.map((m,i)=>`<tr><td>${names[i]}</td>${['water','buy','sell','hours','oil','starts'].map(k=>`<td>${m[k]===0?'–':fmt(m[k],k==='water'?2:(k==='starts'?0:1))}</td>`).join('')}</tr>`).join('');
+ document.querySelector('#monthTable tfoot').innerHTML=`<tr><td>Summe im Zeitraum</td>${['water','buy','sell','hours','oil','starts'].map(k=>`<td>${sum[k]===0?'–':fmt(sum[k],k==='water'?2:(k==='starts'?0:1))}</td>`).join('')}</tr>`;
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));['overview','annual','monthly','entry','data'].forEach(id=>document.getElementById(id).classList.toggle('hidden',id!==b.dataset.tab));render()});
+document.getElementById('yearSelect').onchange=()=>renderMonths(Number(document.getElementById('yearSelect').value));
+document.getElementById('save').onclick=()=>{
+ const date=document.getElementById('date').value;if(!date){alert('Bitte ein Datum auswählen.');return}
+ const r={date};for(const k of ['water','hours','starts','buy','sell']){const v=document.getElementById(k).value.trim();r[k]=v===''?null:Number(v)}
+ r.notes=document.getElementById('notes').value.trim();
+ const ix=rows.findIndex(x=>x.date===date);if(ix>=0){if(!confirm('Für dieses Datum gibt es bereits einen Eintrag. Vorhandene Werte ergänzen/ersetzen?'))return;rows[ix]={...rows[ix],...Object.fromEntries(Object.entries(r).filter(([k,v])=>k==='date'||v!==null&&v!==''))}}else rows.push(r);
+ rows.sort((a,b)=>a.date.localeCompare(b.date));save();render();alert('Ablesung gespeichert.');document.querySelector('[data-tab="overview"]').click();
+};
+document.getElementById('clear').onclick=()=>document.querySelectorAll('#entry input').forEach(x=>x.value='');
+document.getElementById('export').onclick=()=>{const blob=new Blob([JSON.stringify({app:'Mein Hausmonitor',version:2,rows},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Hausmonitor-Backup.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{try{const x=JSON.parse(await e.target.files[0].text());const r=x.rows||x.records;if(!Array.isArray(r))throw 0;if(!confirm('Backup importieren und aktuelle Daten ersetzen?'))return;rows=r.sort((a,b)=>a.date.localeCompare(b.date));save();render();alert('Backup importiert.')}catch(err){alert('Backup konnte nicht gelesen werden.')}e.target.value=''};
+document.getElementById('date').value=new Date().toISOString().slice(0,10);
+save();render();
+</script></body></html>
